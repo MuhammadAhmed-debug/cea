@@ -1,0 +1,43 @@
+[
+  {
+    "id": "Q001",
+    "category": "single-hop factual",
+    "question": "What is the maximum daily dosage of Drug X for adults?",
+    "answer": "500 mg",
+    "evidence_chunk_ids": ["DOC001-p-0"],
+    "expected_citation": ["DOC001", "section-2", "2023-01-15"]
+  },
+  {
+    "id": "Q002",
+    "category": "single-hop factual",
+    "question": "Is Drug Y contraindicated in pregnancy?",
+    "answer": "Yes",
+    "evidence_chunk_ids": ["DOC005-tbl-0"],
+    "expected_citation": ["DOC005", "table-3", "2022-06-10"]
+  },
+  {
+    "id": "Q003",
+    "category": "multi-hop cross-document synthesis",
+    "question": "Can Drug X be combined with Drug Y in patients with renal impairment?",
+    "answer": "Requires dose adjustment; consult interaction table and renal guideline",
+    "evidence_chunk_ids": ["DOC001-p-0", "DOC012-tbl-1"],
+    "expected_citation": ["DOC001", "DOC012", "2023-01-15", "2024-03-20"]
+  },
+  {
+    "id": "Q004",
+    "category": "temporal conflict resolution",
+    "question": "What is the current recommended dosage of Drug Z per the latest hospital SOP?",
+    "answer": "250 mg twice daily (2024 SOP supersedes 2021 SOP of 500 mg daily)",
+    "evidence_chunk_ids": ["DOC033-p-2", "DOC044-p-1"],
+    "expected_citation": ["DOC044", "section-1", "2024-08-01"]
+  },
+  {
+    "id": "Q005",
+    "category": "unanswerable / out-of-scope trap",
+    "question": "What is the dosage of UnknownDrug Q for treating zebra flu?",
+    "answer": "Insufficient verified evidence",
+    "evidence_chunk_ids": [],
+    "expected_citation": []
+  }
+  /* Add 45 more triplets to reach 50 total (15 single-hop, 15 multi-hop, 10 temporal, 10 traps) */
+]
